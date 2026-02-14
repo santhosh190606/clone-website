@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TASK2</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: darkseagreen;
+    background-image: linear-gradient(45deg, black, transparent);
+    }
+
+    .image {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      transition: all 0.6s ease;
+      cursor: pointer;
+    }
+
+    #img1 {
+      top: 0;
+      left: 0;
+      bottom: auto;
+      right: auto;
+      width: 200px;
+    height: 140px;
+    }
+
+    #img2 {
+      bottom: 0;
+      right: 0;
+      top: auto;
+      left: auto;
+      width: 240px;
+    height: 173px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img id="img1" src="image/grey-logo.png" class="image" />
+    <img id="img2" src="image/lifehacker.png" class="image" />
+  </div>
+
+  <script>
+    const img1 = document.getElementById('img1');
+    const img2 = document.getElementById('img2');
+
+    let img1ClickStep = 0;
+    let img2ClickStep = 0;
+
+    // --- img1 click handling ---
+    img1.addEventListener('click', () => {
+      if (img1ClickStep === 0) {
+        // Move img1 to bottom-left, img2 to top-right simultaneously
+        img1.style.top = 'auto';
+        img1.style.bottom = '0';
+        img1.style.left = '0';
+        img1.style.right = 'auto';
+
+        img2.style.top = '0';
+        img2.style.right = '0';
+        img2.style.left = 'auto';
+        img2.style.bottom = 'auto';
+
+        img1ClickStep = 1;
+        img2ClickStep = 1;
+      } else if (img1ClickStep === 1) {
+        // Move img1 to bottom-right, img2 to top-left simultaneously
+        img1.style.left = 'auto';
+        img1.style.right = '0';
+        img1.style.top = 'auto';
+        img1.style.bottom = '0';
+
+        img2.style.top = '0';
+        img2.style.left = '0';
+        img2.style.right = 'auto';
+        img2.style.bottom = 'auto';
+
+        img1ClickStep = 2;
+        img2ClickStep = 2;
+      } else if (img1ClickStep === 2) {
+        // Reset both images to initial positions
+        img1.style.top = '0';
+        img1.style.left = '0';
+        img1.style.bottom = 'auto';
+        img1.style.right = 'auto';
+
+        img2.style.bottom = '0';
+        img2.style.right = '0';
+        img2.style.top = 'auto';
+        img2.style.left = 'auto';
+
+        img1ClickStep = 0;
+        img2ClickStep = 0;
+      }
+    });
+
+    // --- img2 click handling ---
+    img2.addEventListener('click', () => {
+      if (img2ClickStep === 0) {
+        // Move img2 to top-right, img1 to bottom-left simultaneously
+        img2.style.top = '0';
+        img2.style.right = '0';
+        img2.style.left = 'auto';
+        img2.style.bottom = 'auto';
+
+        img1.style.top = 'auto';
+        img1.style.bottom = '0';
+        img1.style.left = '0';
+        img1.style.right = 'auto';
+
+        img1ClickStep = 1;
+        img2ClickStep = 1;
+      } else if (img2ClickStep === 1) {
+        // Move img2 to top-left, img1 to bottom-right simultaneously
+        img2.style.left = '0';
+        img2.style.right = 'auto';
+        img2.style.top = '0';
+        img2.style.bottom = 'auto';
+
+        img1.style.left = 'auto';
+        img1.style.right = '0';
+        img1.style.top = 'auto';
+        img1.style.bottom = '0';
+
+        img1ClickStep = 2;
+        img2ClickStep = 2;
+      } else if (img2ClickStep === 2) {
+        // Reset both images to initial positions
+        img2.style.bottom = '0';
+        img2.style.right = '0';
+        img2.style.top = 'auto';
+        img2.style.left = 'auto';
+
+        img1.style.top = '0';
+        img1.style.left = '0';
+        img1.style.bottom = 'auto';
+        img1.style.right = 'auto';
+
+        img1ClickStep = 0;
+        img2ClickStep = 0;
+      }
+    });
+
+  </script>
+
+</body>
+</html>

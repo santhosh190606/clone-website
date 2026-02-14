@@ -1,0 +1,118 @@
+
+<html>
+<head>
+  <title>TASK1</title>
+  <style>
+    body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: burlywood;
+    background-image: repeating-linear-gradient(45deg, black, transparent 100px);
+    position: relative;
+    font-family: sans-serif;
+    }
+
+    #top-left, #bottom-right {
+      width: 150px;
+      height: 150px;
+      position: absolute;
+      transition: all 0.5s ease;
+      border-radius: 15px;
+    }
+
+    #top-left {
+    top: 59px;
+    left: 92px;
+    width: 188px;
+    }
+
+    #bottom-right {
+    bottom: 82px;
+    right: 114px;
+    width: 188px;
+    }
+
+    .center-buttons {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    button {
+    padding: 13px 15px;
+    margin: 13px;
+    font-size: 23px;
+    border-radius: 8px;
+    background-color: dimgrey;
+    color: antiquewhite;
+    cursor: pointer;
+    font-family: math;
+    transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: darkolivegreen;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="top-left" src="image/david-smooke.jpg" alt="Top Left">
+  <img id="bottom-right" src="image/fire-panda.jpg" alt="Bottom Right">
+
+  <div class="center-buttons">
+    <button onclick="moveSimultaneouslyLeft()">Left Button</button>
+    <button onclick="moveSimultaneouslyRight()">Right Button</button>
+  </div>
+
+  <script>
+    let isLeftMoved = false;
+    let isRightMoved = false;
+
+    function moveSimultaneouslyLeft() {
+      const bottomRight = document.getElementById("bottom-right");
+      const topLeft = document.getElementById("top-left");
+
+      if (!isLeftMoved) {
+        topLeft.style.right = "20px";
+        topLeft.style.left = "auto";
+
+        bottomRight.style.left = "20px";
+        bottomRight.style.right = "auto";
+      } else {
+        topLeft.style.left = "20px";
+        topLeft.style.right = "auto";
+
+        bottomRight.style.right = "20px";
+        bottomRight.style.left = "auto";
+      }
+
+      isLeftMoved = !isLeftMoved;
+    }
+
+    function moveSimultaneouslyRight() {
+      const bottomRight = document.getElementById("bottom-right");
+      const topLeft = document.getElementById("top-left");
+
+      
+      if (!isRightMoved) {
+        topLeft.style.left = "20px";
+        topLeft.style.right = "auto";
+
+        bottomRight.style.right = "20px";
+        bottomRight.style.left = "auto";
+      } else {
+        topLeft.style.right = "20px";
+        topLeft.style.left = "auto";
+
+        bottomRight.style.left = "20px";
+        bottomRight.style.right = "auto";
+      }
+      isRightMoved = !isRightMoved;
+    }
+  </script>
+
+</body>
+</html>
